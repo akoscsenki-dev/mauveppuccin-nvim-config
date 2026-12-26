@@ -1,5 +1,5 @@
 -- Centers the cursor
-vim.opt.scrolloff = 999
+-- vim.opt.scrolloff = 999
 -- Automatically change working directory based
 -- on buffer, might break plugins
 vim.opt.autochdir = true

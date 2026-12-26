@@ -3,7 +3,7 @@ require("codecompanion").setup({
         http = {  -- older versions: put "llama" directly under adapters
           llama = function()
             return require("codecompanion.adapters").extend("openai_compatible", {
-              env = { url = "http://127.0.0.1:8080" },
+              env = { url = "http://127.0.0.1:9931" },
               schema = { model = { default = "local" } },
             })
           end,

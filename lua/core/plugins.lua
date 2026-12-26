@@ -14,13 +14,14 @@ local packer_bootstrap = ensure_packer()
 return require('packer').startup(function(use)
   use {
 	-- Smooth Scrolling
-	'karb94/neoscroll.nvim',
+	-- 'karb94/neoscroll.nvim',
 	-- Smooth Cursor
 	"sphamba/smear-cursor.nvim",
 	-- Image rendering
 	'3rd/image.nvim',
 	-- AI model integration
 	'olimorris/codecompanion.nvim',
+	-- Surround
 	'kylechui/nvim-surround',
 	-- Flutter Tools
 	'nvim-flutter/flutter-tools.nvim',
