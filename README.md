@@ -6,13 +6,17 @@ A personal Neovim configuration with a dark, Catppuccin-inspired look and mauve 
 
 ## Screenshots
 
-Add screenshots here when you're ready. Suggested shots:
-
+### Stylistic dashboard with custom ascii art
 ![Stylistic dashboard with custom ascii art](screenshots/dashboard.png)
+### An IDE-like code editing environment
 ![An IDE-like code editing environment](screenshots/ide.png)
+### Thematically customized telescope
 ![Thematically customized telescope](screenshots/telescope.png)
+### Code completion and info display
 ![Code completion and info display](screenshots/completion.png)
+### Image rendering inside neovim
 ![Image rendering inside neovim](screenshots/image-rendering.png)
+### LSP Diagnostics: errors, warnings and suggestions
 ![LSP Diagnostics: errors, warnings and suggestions](screenshots/diagnostics.png)
 
 ## Features
@@ -143,7 +147,7 @@ The configuration also maps `é` to `$` in normal, visual, and operator-pending 
 
 ### Notes
 
-- `q` is customized by Barbar: it closes the current buffer and, when appropriate, opens Telescope's file picker.
+- `q` is customized by Barbar: it closes the current buffer and, when all tabs are closed, opens Telescope's file picker.
 - Files are automatically written on `TextChanged` and `TextChangedI` events.
 - `Tab` is also used by nvim-cmp to confirm a completion item while in insert mode.
 
