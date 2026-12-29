@@ -195,4 +195,4 @@ After changing plugin declarations, run `:PackerSync`.
 
 This configuration is licensed under the [MIT License](LICENSE).
 
-Copyright (c) 2026 Ákos Csenki
+Copyright (c) 2026 akoscsenki-dev
