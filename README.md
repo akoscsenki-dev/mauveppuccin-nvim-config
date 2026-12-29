@@ -1,4 +1,4 @@
-# Catppuccin Mauve Neovim
+# Mauveppuccin Neovim Config
 
 A personal Neovim configuration with a dark, Catppuccin-inspired look and mauve accents. It brings together a familiar editing setup, file navigation, fuzzy finding, LSP support, completion, Git signs, and a handful of quality-of-life plugins.
 
@@ -84,10 +84,8 @@ These are machine-specific paths. Set up the corresponding local service and MCP
 2. Clone this repository into Neovim's configuration directory:
 
    ```sh
-   git clone <repository-url> ~/.config/nvim
+   git clone https://github.com/akoscsenki-dev/mauveppuccin-nvim-config.git ~/.config/nvim
    ```
-
-   Replace `<repository-url>` with the URL of your fork or repository.
 
 3. Start Neovim:
 
