@@ -60,7 +60,8 @@ Install these before setting up the configuration:
 - Neovim (a recent version is recommended; the LSP setup uses the newer `vim.lsp.config` and `vim.lsp.enable` APIs).
 - Git.
 - A C compiler and `make` for building `telescope-fzf-native.nvim`.
-- Language tooling for the languages you work with. Mason is configured to install the following servers: `lua_ls`, `omnisharp`, `bashls`, `rust_analyzer`, `html`, `pylsp`, `cssls`, and `ts_ls`. The configuration also enables `emmet_ls`.
+- Language tooling for the languages you work with. Mason is configured to install the following servers: `lua_ls`, `csharp_ls`, `bashls`, `rust_analyzer`, `html`, `pylsp`, `cssls`, `ts_ls`, `clangd` and `emmet_ls`.
+- The web development LSPs require `npm` to work.
 - For image.nvim: ImageMagick (`magick`) and a working `ueberzug` setup.
 - For Flutter development: the Flutter SDK and its associated tooling.
 

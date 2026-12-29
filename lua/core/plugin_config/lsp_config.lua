@@ -1,6 +1,6 @@
 require("mason").setup({ ui = { border = "rounded" } })
 require("mason-lspconfig").setup({
-    ensure_installed = { "lua_ls", "omnisharp", "bashls", "rust_analyzer", "html", "pylsp", "cssls", "ts_ls" }
+    ensure_installed = { "lua_ls", "csharp_ls", "bashls", "rust_analyzer", "html", "pylsp", "cssls", "ts_ls", "clangd", "emmet_ls" }
 })
 
 local capabilities = require("cmp_nvim_lsp").default_capabilities()
@@ -14,8 +14,7 @@ vim.lsp.config['emmet_ls'] = { filetypes = { "html", "css" } }
 
 -- explicitly enable them (don't rely on mason-lspconfig auto-enabling)
 vim.lsp.enable({
-    "lua_ls", "omnisharp", "bashls", "rust_analyzer",
-    "html", "pylsp", "cssls", "ts_ls", "emmet_ls",
+    "lua_ls", "csharp_ls", "bashls", "rust_analyzer", "html", "pylsp", "cssls", "ts_ls", "clangd", "emmet_ls",
 })
 
 -- fires for ANY client that attaches — mason-managed servers AND dartls via flutter-tools
