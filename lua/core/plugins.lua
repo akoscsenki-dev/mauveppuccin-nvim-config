@@ -26,12 +26,12 @@ return require('packer').startup(function(use)
 	-- Flutter Tools
 	'nvim-flutter/flutter-tools.nvim',
     -- Package Manager
-    'wbthomason/packer.nvim',
+  'wbthomason/packer.nvim',
     -- Theme
-    'folke/tokyonight.nvim',
 	'catppuccin/nvim',
     -- File Manager
     'nvim-tree/nvim-tree.lua',
+		-- Icons
     'nvim-tree/nvim-web-devicons',
     -- Bottom Command Line
     'nvim-lualine/lualine.nvim',

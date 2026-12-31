@@ -259,7 +259,18 @@ purple    = "#a984d5"
 
 
 local theta = require("alpha.themes.theta")
-local dashboard_nvim = require("alpha.themes.dashboard")
+local dashboard = require("alpha.themes.dashboard")
+
+theta.buttons.val = {
+  { type = "text", val = "Quick links", opts = { hl = "SpecialComment", position = "center" } },
+  { type = "padding", val = 1 },
+  dashboard.button("e", "\u{f15b}  New file", "<cmd>ene<CR>"),
+  dashboard.button("SPC SPC", "\u{f002}  Find file", "<cmd>Telescope find_files<CR>"),
+  dashboard.button("g", "\u{f0b0}  Live grep", "<cmd>Telescope live_grep<CR>"),
+  dashboard.button("c", "\u{f013}  Config", "<cmd>cd ~/.config/nvim<CR>"),
+  dashboard.button("u", "\u{f021}  Update plugins", "<cmd>PackerSync<CR>"),
+  dashboard.button("q", "\u{f011}  Quit", "<cmd>qa<CR>"),
+}
 
 theta.header.opts.hl = "AlphaHeaderColor"
 theta.header.val = M.ogre

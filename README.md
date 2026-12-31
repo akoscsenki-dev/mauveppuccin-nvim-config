@@ -41,7 +41,7 @@ The configuration uses [packer.nvim](https://github.com/wbthomason/packer.nvim) 
 
 | Purpose | Plugins |
 | --- | --- |
-| Colorscheme | Catppuccin, TokyoNight |
+| Colorscheme | Catppuccin |
 | Startup screen | alpha-nvim |
 | File explorer | nvim-tree.lua, nvim-web-devicons |
 | Tabs and statusline | barbar.nvim, lualine.nvim |
@@ -182,7 +182,7 @@ The configuration also maps `é` to `$` in normal, visual, and operator-pending 
 
 ## Customization
 
-- **Colorscheme:** edit `lua/core/plugin_config/tokyonight.lua`. Despite the filename, this file currently sets `catppuccin-mocha`.
+- **Colorscheme:** edit `lua/core/plugin_config/theme.lua`. Despite the filename, this file currently sets `catppuccin-mocha`.
 - **Statusline colors and sections:** edit `lua/core/plugin_config/lualine.lua`.
 - **Editor options:** edit `lua/core/options.lua`.
 - **Keybindings:** edit `lua/core/keymaps.lua`.
