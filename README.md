@@ -7,7 +7,7 @@
 <h3 align="center">A customized Neovim configuration with a Catppuccin Mocha and Mauve aesthetic.</h3>
 
 <p align="center">
-  <b>Created by <a href="https://github.com/akoscsenki-dev">akoscsenki-dev</a></b>
+  <b>Created by <a href="https://akoscsenki-dev.github.io/">akoscsenki-dev</a></b>
 </p>
 
 ---
