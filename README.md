@@ -57,7 +57,7 @@ The goal is to create a comfortable, visually consistent, and efficient developm
 - **LSP integration:** Hover information, code actions, renaming, definitions, implementations, and references.
 - **Telescope:** Fuzzy file finding and live grep.
 - **CodeCompanion:** AI-assisted coding directly inside Neovim.
-- **Autosave:** Automatically saves normal file buffers when text changes.
+- **Optional: Autosave:** Automatically saves normal file buffers when text changes. Commented out by default
 - **Custom buffer management:** Close buffers without unnecessarily disrupting the window layout.
 - **Smear cursor:** Smooth cursor animations.
 - **Mini.files:** File navigation and management.
@@ -118,7 +118,7 @@ The configuration uses a space (` `) as both the global and local leader key.
 | `<Tab>` | Window command prefix (`<C-w>`) |
 | `tt` | Open terminal in horizontal split |
 | `<C-t>` | Open terminal in horizontal split |
-| `Q` | Enter the `q` command |
+| `Q` | Enter the `q` command for macros |
 | `l` | Open CodeCompanion chat |
 | `o` | Insert a new line below |
 | `O` | Insert a new line above |
@@ -146,6 +146,7 @@ The configuration uses a space (` `) as both the global and local leader key.
 | Key | Action |
 | --- | ------ |
 | `<Space>n` | Create a new file in the current directory |
+| `<Space>e` | Open mini.files explorer
 
 ## Custom Interface
 
