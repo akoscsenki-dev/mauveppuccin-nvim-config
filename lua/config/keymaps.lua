@@ -35,33 +35,17 @@ map("n", "<Space>n", function()
 end, { desc = "New file in current dir" })
 
 -- autosave, normal file buffers only
-vim.api.nvim_create_autocmd({ "TextChanged", "TextChangedI" }, {
-  callback = function()
-    if vim.bo.buftype == "" then vim.cmd("silent! write") end
-  end,
-})
-
-local function find_or_quit()
-  local actions = require("telescope.actions")
-  require("telescope.builtin").find_files({
-    attach_mappings = function(prompt_bufnr, map)
-      local function quit()
-        actions.close(prompt_bufnr)
-        vim.cmd("qa")
-      end
-      map({ "i", "n" }, "<Esc>", quit)
-      map({ "i", "n" }, "<C-c>", quit)
-      return true
-    end,
-  })
-end
+-- vim.api.nvim_create_autocmd({ "TextChanged", "TextChangedI" }, {
+--   callback = function()
+--     if vim.bo.buftype == "" then vim.cmd("silent! write") end
+--   end,
+-- })
 
 -- closes the buffer without breaking the window layout
 local function close_buffer()
   local cur = vim.api.nvim_get_current_buf()
   if vim.bo[cur].modified then
-    vim.notify("Buffer has unsaved changes", vim.log.levels.WARN)
-    return
+		vim.cmd("w")
   end
 
   local others = vim.tbl_filter(function(b)
@@ -77,7 +61,7 @@ local function close_buffer()
   if vim.api.nvim_buf_is_valid(cur) then
     vim.api.nvim_buf_delete(cur, { force = vim.bo[cur].buftype == "terminal" })
   end
-	
+
   if not last then
     -- vim.schedule(find_or_quit)
 		vim.cmd("q")
@@ -85,3 +69,7 @@ local function close_buffer()
 end
 
 vim.keymap.set("n", "q", close_buffer, { silent = true })
+
+vim.keymap.set("n", "<leader>f", function()
+  vim.lsp.buf.format()
+end, { desc = "Format file" })

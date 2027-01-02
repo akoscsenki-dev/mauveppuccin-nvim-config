@@ -1,198 +1,274 @@
-# Mauveppuccin Neovim Config
+<p align="center">
+  <img src="assets/icon.svg" alt="mauveppuccin-nvim-config icon" width="128">
+</p>
 
-A personal Neovim configuration with a dark, Catppuccin-inspired look and mauve accents. It brings together a familiar editing setup, file navigation, fuzzy finding, LSP support, completion, Git signs, and a handful of quality-of-life plugins.
+<h1 align="center">mauveppuccin-nvim-config</h1>
 
-> **A note on the theme:** the configuration currently loads `catppuccin-mocha` and uses mauve (`#cba6f7`) and pink (`#f38ba8`) accents in parts of the UI. The result is Catppuccin-inspired with a mauve-forward palette; it does not currently select Catppuccin's dedicated `mauve` flavour.
+<h3 align="center">A customized Neovim configuration with a Catppuccin Mocha and Mauve aesthetic.</h3>
+
+<p align="center">
+  <b>Created by <a href="https://github.com/akoscsenki-dev">akoscsenki-dev</a></b>
+</p>
+
+---
+
+## Overview
+
+**mauveppuccin-nvim-config** is my personal Neovim configuration, built around the Catppuccin color scheme with a strong focus on its Mauve accent.
+
+The configuration combines a clean aesthetic with productivity-focused features, custom keybindings, LSP integration, fuzzy finding, and a personalized interface.
+
+The goal is to create a comfortable, visually consistent, and efficient development environment without sacrificing functionality.
 
 ## Screenshots
 
-### Stylistic dashboard with custom ascii art
-![Stylistic dashboard with custom ascii art](screenshots/dashboard.png)
-### An IDE-like code editing environment
-![An IDE-like code editing environment](screenshots/ide.png)
-### Thematically customized telescope
-![Thematically customized telescope](screenshots/telescope.png)
-### Code completion and info display
-![Code completion and info display](screenshots/completion.png)
-### Image rendering inside neovim
-![Image rendering inside neovim](screenshots/image-rendering.png)
-### LSP Diagnostics: errors, warnings and suggestions
-![LSP Diagnostics: errors, warnings and suggestions](screenshots/diagnostics.png)
+### Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+### Editor and tabline
+
+![Editor and tabline](screenshots/ide.png)
+
+### Telescope
+
+![Telescope](screenshots/telescope.png)
+
+### File explorer
+
+![File explorer](screenshots/files.png)
+
+### LSP and completion
+
+![LSP and completion](screenshots/completion.png)
+
+### Errors and other diagnostics
+![Errors and diagnostics](screenshots/diagnostics.png)
+
+### Image rendering
+![Image rendering](screenshots/image-rendering.png)
 
 ## Features
 
-- **Catppuccin-inspired appearance** — `catppuccin-mocha` colorscheme with mauve and pink accents.
-- **Startup dashboard** — Alpha dashboard with several selectable ASCII banners.
-- **File explorer** — NvimTree, with mauve-toned folder and file highlights.
-- **Fuzzy finding** — Telescope with the native FZF sorter extension.
-- **Statusline and buffers** — Lualine statusline and Barbar buffer tabs.
-- **Syntax highlighting and indentation** — Treesitter parsers for a selection of common languages.
-- **LSP and diagnostics** — Mason, mason-lspconfig, and nvim-lspconfig configuration.
-- **Completion and snippets** — nvim-cmp, LuaSnip, and friendly-snippets.
-- **Git indicators** — Gitsigns signs in the sign column.
-- **Editing helpers** — autopairs, surround, and comment configuration.
-- **Cursor animation** — smear-cursor.
-- **Image display** — image.nvim configured with the `ueberzug` backend and `magick_cli` processor.
-- **AI-assisted coding** — CodeCompanion configured to use a local OpenAI-compatible endpoint at `http://127.0.0.1:9931`, plus a DuckDuckGo MCP server command.
+- **Catppuccin Mocha:** Mauve-inspired color palette throughout the editor.
+- **Terminal transparency:** Supports transparent terminals. When running inside a transparent terminal, Neovim's backgrounds are configured to remain transparent, allowing the terminal's own background and wallpaper to show through instead of displaying solid background colors.
+- **Custom Alpha dashboard:** Multiple selectable ASCII art headers.
+- **Custom tabline:** Personalized buffer display with file icons, diagnostic error counts, and modified-buffer indicators.
+- **LSP integration:** Hover information, code actions, renaming, definitions, implementations, and references.
+- **Telescope:** Fuzzy file finding and live grep.
+- **CodeCompanion:** AI-assisted coding directly inside Neovim.
+- **Autosave:** Automatically saves normal file buffers when text changes.
+- **Custom buffer management:** Close buffers without unnecessarily disrupting the window layout.
+- **Smear cursor:** Smooth cursor animations.
+- **Mini.files:** File navigation and management.
+- **Flutter development:** Integrated Flutter tooling.
 
-## Plugin overview
+## Plugins
 
-The configuration uses [packer.nvim](https://github.com/wbthomason/packer.nvim) to manage plugins.
+| Plugin | Purpose |
+| ------ | ------- |
+| [alpha.nvim](https://github.com/goolord/alpha-nvim) | Custom startup dashboard |
+| [autopairs](https://github.com/windwp/nvim-autopairs) | Automatic bracket and quote pairing |
+| [blink.cmp](https://github.com/saghen/blink.cmp) | Completion engine |
+| [catppuccin](https://github.com/catppuccin/nvim) | Color scheme |
+| [comment.nvim](https://github.com/numToStr/Comment.nvim) | Comment toggling |
+| [codecompanion.nvim](https://github.com/olimorris/codecompanion.nvim) | AI coding assistant |
+| [flutter-tools.nvim](https://github.com/nvim-flutter/flutter-tools.nvim) | Flutter development |
+| [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) | Git integration |
+| [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons) | File icons |
+| [image.nvim](https://github.com/3rd/image.nvim) | Image rendering |
+| [mason.nvim](https://github.com/mason-org/mason.nvim) | LSP/tool installer |
+| [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) | LSP configuration |
+| [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim) | Statusline |
+| [mini.files](https://github.com/nvim-mini/mini.files) | File explorer |
+| [smear-cursor.nvim](https://github.com/sphamba/smear-cursor.nvim) | Cursor animation |
+| [nvim-surround](https://github.com/kylechui/nvim-surround) | Surround editing |
+| [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) | Fuzzy finder |
+| [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) | Syntax highlighting and parsing |
 
-| Purpose | Plugins |
-| --- | --- |
-| Colorscheme | Catppuccin |
-| Startup screen | alpha-nvim |
-| File explorer | nvim-tree.lua, nvim-web-devicons |
-| Tabs and statusline | barbar.nvim, lualine.nvim |
-| Search | telescope.nvim, telescope-fzf-native.nvim |
-| Syntax | nvim-treesitter |
-| LSP and tooling | nvim-lspconfig, mason.nvim, mason-lspconfig.nvim |
-| Completion | nvim-cmp, cmp-nvim-lsp, LuaSnip, cmp_luasnip, friendly-snippets |
-| Git | gitsigns.nvim |
-| Editing | nvim-autopairs, nvim-surround, Comment.nvim |
-| Other | smear-cursor.nvim, image.nvim, transparent.nvim, codecompanion.nvim, flutter-tools.nvim |
+## Custom Keybindings
 
-## Requirements
+The configuration uses a space (` `) as both the global and local leader key.
 
-Install these before setting up the configuration:
-
-- Neovim (a recent version is recommended; the LSP setup uses the newer `vim.lsp.config` and `vim.lsp.enable` APIs).
-- Git.
-- A C compiler and `make` for building `telescope-fzf-native.nvim`.
-- Language tooling for the languages you work with. Mason is configured to install the following servers: `lua_ls`, `csharp_ls`, `bashls`, `rust_analyzer`, `html`, `pylsp`, `cssls`, `ts_ls`, `clangd` and `emmet_ls`.
-- The web development LSPs require `npm` to work.
-- For image.nvim: ImageMagick (`magick`) and a working `ueberzug` setup.
-- For Flutter development: the Flutter SDK and its associated tooling.
-
-### Optional AI integration
-
-CodeCompanion is configured for a local OpenAI-compatible service:
-
-- Endpoint: `http://127.0.0.1:9931`
-- Model name: `local`
-
-The DuckDuckGo MCP integration expects these paths to exist:
-
-- `~/.venvs/ddg/bin/python`
-- `~/.local/bin/ddg_mcp.py`
-
-These are machine-specific paths. Set up the corresponding local service and MCP script, or adjust `lua/core/plugin_config/ai.lua` to match your environment. The AI integration is not required for the rest of the configuration to work.
-
-## Installation
-
-1. **Back up your existing Neovim configuration.** If you already have one, move it somewhere safe before proceeding.
-2. Clone this repository into Neovim's configuration directory:
-
-   ```sh
-   git clone https://github.com/akoscsenki-dev/mauveppuccin-nvim-config.git ~/.config/nvim
-   ```
-
-3. Start Neovim:
-
-   ```sh
-   nvim
-   ```
-
-   On first launch, the configuration bootstraps packer.nvim and starts plugin synchronization.
-
-4. When plugin installation has finished, restart Neovim.
-5. Install or configure the language servers and external tools you need.
-
-If packer does not finish installing plugins automatically, run:
-
-```vim
-:PackerSync
-```
-
-## Keymaps
-
-The leader key is **Space**.
-
-### General
-
-| Mode | Key | Action |
-| --- | --- | --- |
-| Normal | `Ctrl-f` | Toggle NvimTree's find-file view |
-| Normal | `Space Space` | Find files with Telescope |
-| Normal | `Space g` | Search text with Telescope live grep |
-| Normal | `Space n` | Prompt to create a file in the current directory |
-| Normal | `tt` or `Ctrl-t` | Open a terminal in a horizontal split |
-| Normal | `Tab` | Enter window-command mode (`Ctrl-w`) |
-| Normal | `q` | Quit the current window |
-| Normal | `Q` | The new key for macro initialization |
-| Normal | `l` | Open CodeCompanion chat |
-| Normal | `Alt-,` | Previous buffer |
-| Normal | `Alt-.` | Next buffer |
-| Normal | `Alt-Left` / `Alt-Right` | Resize the current window horizontally |
-| Normal | `Alt-Up` / `Alt-Down` | Resize the current window vertically |
-| Normal | `Alt-,` | Switch between tabs (left) |
-| Normal | `Alt-.` | Switch between tabs (right) |
-| Terminal | `Esc` | Leave terminal-job mode |
-
-The configuration also maps `é` to `$` in normal, visual, and operator-pending modes, and changes the behavior of `o`, `O`, and Enter as defined in `lua/core/keymaps.lua`.
-
-### LSP (when a server is attached)
+### LSP
 
 | Key | Action |
-| --- | --- |
+| --- | ------ |
+| `rr` | Show diagnostic error |
+| `f` | Hover information |
 | `ct` | Code action |
 | `rn` | Rename symbol |
 | `def` | Go to definition |
 | `mpl` | Go to implementation |
-| `ref` | Find references with Telescope |
-| `f` | Show hover information |
-| `rr` | Show diagnostic details |
+| `ref` | Find references |
+| `<Space>f` | Format the file using the attached language server |
 
-### Notes
+### Telescope
 
-- `q` is customized by Barbar: it closes the current buffer and, when all tabs are closed, opens Telescope's file picker.
-- Files are automatically written on `TextChanged` and `TextChangedI` events.
-- `Tab` is also used by nvim-cmp to confirm a completion item while in insert mode.
+| Key | Action |
+| --- | ------ |
+| `<Space><Space>` | Find files |
+| `<Space>g` | Live grep |
 
-## Configuration layout
+### General
+
+| Key | Action |
+| --- | ------ |
+| `é` | Jump to end of line (`$`) |
+| `<Tab>` | Window command prefix (`<C-w>`) |
+| `tt` | Open terminal in horizontal split |
+| `<C-t>` | Open terminal in horizontal split |
+| `Q` | Enter the `q` command |
+| `l` | Open CodeCompanion chat |
+| `o` | Insert a new line below |
+| `O` | Insert a new line above |
+| `q` | Close current buffer |
+| `<Esc>` | Exit terminal mode |
+
+### Window Management
+
+| Key | Action |
+| --- | ------ |
+| `<A-Left>` | Decrease window width |
+| `<A-Right>` | Increase window width |
+| `<A-Up>` | Increase window height |
+| `<A-Down>` | Decrease window height |
+
+### Buffer Navigation
+
+| Key | Action |
+| --- | ------ |
+| `<A-,>` | Previous buffer |
+| `<A-.>` | Next buffer |
+
+### File Management
+
+| Key | Action |
+| --- | ------ |
+| `<Space>n` | Create a new file in the current directory |
+
+## Custom Interface
+
+### Transparency
+
+Transparency is an important part of the visual design.
+
+When Neovim is opened inside a terminal with transparency enabled, the configuration allows the terminal background to show through the editor.
+
+Background highlights are configured to avoid overriding the terminal's background, keeping the Catppuccin Mauve colors while maintaining a consistent appearance with the surrounding desktop environment.
+
+This makes the configuration work particularly well with transparent terminals and custom desktop backgrounds.
+
+### Tabline
+
+The configuration includes a custom Lua tabline instead of relying on the default Neovim buffer display.
+
+Its features include:
+
+- Catppuccin Mauve selected-buffer highlighting.
+- File icons provided by `nvim-web-devicons`.
+- Diagnostic error counts for individual buffers.
+- Modified-buffer indicators.
+- Automatic redraw when diagnostics change.
+- Transparent tabline background.
+
+The custom colors use the following palette:
+
+| Color | Hex |
+| ----- | --- |
+| Mauve | `#cba6f7` |
+| Base | `#1e1e2e` |
+| Darker | `#11111b` |
+| Muted | `#6c7086` |
+
+### Alpha Dashboard
+
+The startup dashboard is powered by `alpha.nvim`.
+
+It includes multiple custom ASCII art headers that can be selected and customized.
+
+### Editor Behavior
+
+Some additional configuration choices:
+
+- Relative and absolute line numbers.
+- True color support.
+- Rounded floating-window borders.
+- Automatic directory switching.
+- Two-space indentation.
+- Smart case-sensitive searching.
+- System clipboard integration.
+- Mouse support.
+- Cursor-line highlighting.
+- Automatic saving of normal file buffers.
+
+## Directory Structure
 
 ```text
-.
-├── init.lua
+~/.config/nvim/
+│
+├── assets/
+│   └── icon.svg
 ├── lua/
-│   └── core/
-│       ├── options.lua
-│       ├── keymaps.lua
-│       ├── plugins.lua
-│       └── plugin_config/
-│           ├── init.lua
-│           ├── ai.lua
-│           ├── cmp.lua
-│           ├── lsp_config.lua
-│           ├── lualine.lua
-│           ├── nvim-tree.lua
-│           ├── telescope.lua
-│           ├── treesitter.lua
-│           └── ...
-└── plugin/
-    └── packer_compiled.lua
+│   ├── config/
+│   │   ├── headers.lua
+│   │   ├── keymaps.lua
+│   │   ├── lazy.lua
+│   │   ├── options.lua
+│   │   └── tabline.lua
+│   │
+│   └── plugins/
+│       ├── alpha.lua
+│       ├── autopairs.lua
+│       ├── blink-cmp.lua
+│       ├── catppuccin.lua
+│       ├── codecompanion.lua
+│       ├── comment.lua
+│       ├── flutter-tools.lua
+│       ├── gitsigns.lua
+│       ├── icons.lua
+│       ├── image.lua
+│       ├── lsp.lua
+│       ├── lualine.lua
+│       ├── mini-files.lua
+│       ├── smear-cursor.lua
+│       ├── surround.lua
+│       ├── telescope.lua
+│       └── treesitter.lua
+│
+├── screenshots/
+├── .gitignore
+├── .luarc.json
+├── init.lua
+├── lazy-lock.json
+├── LICENSE
+└── README.md
 ```
 
-- `init.lua` loads the core options, plugin declarations, plugin configuration, and keymaps.
-- `lua/core/options.lua` contains Neovim editor options.
-- `lua/core/keymaps.lua` contains general keymaps and the automatic-write autocmd.
-- `lua/core/plugins.lua` bootstraps packer.nvim and declares plugins.
-- `lua/core/plugin_config/` contains individual plugin configurations.
+## Installation
 
-## Customization
+Clone the repository:
 
-- **Colorscheme:** edit `lua/core/plugin_config/theme.lua`. Despite the filename, this file currently sets `catppuccin-mocha`.
-- **Statusline colors and sections:** edit `lua/core/plugin_config/lualine.lua`.
-- **Editor options:** edit `lua/core/options.lua`.
-- **Keybindings:** edit `lua/core/keymaps.lua`.
-- **Plugin list:** edit `lua/core/plugins.lua`.
-- **Plugin behavior:** edit the matching file in `lua/core/plugin_config/`.
+```bash
+git clone https://github.com/akoscsenki-dev/mauveppuccin-nvim-config.git ~/.config/nvim
+```
 
-After changing plugin declarations, run `:PackerSync`.
+Start Neovim:
+
+```bash
+nvim
+```
+
+The configuration uses [`lazy.nvim`](https://github.com/folke/lazy.nvim) as its plugin manager. Plugin installation is handled by the configuration.
+
+**Note:** Back up your existing Neovim configuration before replacing it.
 
 ## License
 
-This configuration is licensed under the [MIT License](LICENSE).
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
-Copyright (c) 2026 akoscsenki-dev
+---
+
+<p align="center">
+  Made with 💜 and Neovim.
+</p>
