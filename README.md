@@ -24,29 +24,29 @@ The goal is to create a comfortable, visually consistent, and efficient developm
 
 ### Dashboard
 
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](assets/screenshots/dashboard.png)
 
 ### Editor and tabline
 
-![Editor and tabline](screenshots/ide.png)
+![Editor and tabline](assets/screenshots/ide.png)
 
 ### Telescope
 
-![Telescope](screenshots/telescope.png)
+![Telescope](assets/screenshots/telescope.png)
 
 ### File explorer
 
-![File explorer](screenshots/files.png)
+![File explorer](assets/screenshots/files.png)
 
 ### LSP and completion
 
-![LSP and completion](screenshots/completion.png)
+![LSP and completion](assets/screenshots/completion.png)
 
 ### Errors and other diagnostics
-![Errors and diagnostics](screenshots/diagnostics.png)
+![Errors and diagnostics](assets/screenshots/diagnostics.png)
 
 ### Image rendering
-![Image rendering](screenshots/image-rendering.png)
+![Image rendering](assets/screenshots/image-rendering.png)
 
 ## Features
 
